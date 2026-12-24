@@ -14,7 +14,7 @@ spec.loader.exec_module(inspector)
 
 from hermes_sdk import model, session, tool  # noqa: E402
 from hermes_sdk.hooks import ApiReceived, ApiSending, Compacted, SessionsDeleted, ToolFinished  # noqa: E402
-from hermes_sdk.testing import FakeServices, TestHost  # noqa: E402
+from hermes_sdk.testing import FakeServices, FakeSession, TestHost  # noqa: E402
 
 from inspector.composition import IMAGE_CHARS, measure  # noqa: E402
 from inspector.store import MAX_SESSIONS, Store  # noqa: E402
@@ -112,6 +112,14 @@ class Hooks(unittest.TestCase):
         self.host.fire_hook(model.request.started, sending())
         self.host.fire_hook(session.deleted, SessionsDeleted(session_id="s1", reason="x", deleted_ids=["s1"]))
         self.assertIsNone(self.store.read(["s1"]))
+
+    def test_background_review_is_not_the_chat(self):
+        host = TestHost(inspector.plugin, services=FakeServices(session=FakeSession(fork_origin="background_review")))
+        self.addCleanup(host.dispose)
+        host.fire_hook(model.request.started, sending())
+        host.fire_hook(model.request.finished, received(usage={"output_tokens": 5}))
+        host.fire_hook(tool.finished, ToolFinished(tool_name="ls", args={}, session_id="s1", result="", duration_ms=9))
+        self.assertIsNone(Store(host.services.data_dir / "stats.db").read(["s1"]))
 
     def test_a_failure_stays_inside(self):
         self.host.fire_hook(model.request.finished, received(usage={"output_tokens": "nonsense"}))

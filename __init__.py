@@ -51,11 +51,23 @@ class _ToolClock:
 _clock = _ToolClock()
 
 
-def _observer(fn):
+def _in_background(ctx: HookContext) -> bool:
+    """Whether Hermes is running a side job (background review, side question) under the chat's session id."""
+    try:
+        return bool(ctx.session.fork_origin)
+    except RuntimeError:  # no session bound to this call
+        return False
+
+
+def _observer(fn=None, *, always=False):
+    if fn is None:
+        return functools.partial(_observer, always=always)
+
     @functools.wraps(fn)
     def safe(ctx, event):
         try:
-            fn(ctx, event)
+            if always or not _in_background(ctx):
+                fn(ctx, event)
         except Exception:
             logger.debug("session-inspector: %s failed", fn.__name__, exc_info=True)
 
@@ -130,6 +142,6 @@ def compacted(ctx: HookContext, event: Compacted) -> None:
 
 
 @plugin.on(session.deleted)
-@_observer
+@_observer(always=True)
 def deleted(ctx: HookContext, event: SessionsDeleted) -> None:
     _store(ctx).delete({event.session_id, *(event.deleted_ids or ())})

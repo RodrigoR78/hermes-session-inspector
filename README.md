@@ -2,7 +2,7 @@
 
 One docked pane with everything about the chat in front of you, for Hermes Desktop and the Webapp.
 
-> **Status: early (0.1.0).** Tests and `hermes plugins validate --require-sdk` pass on Hermes 1.1.0.
+> **Status: early (0.1.1).** Tests and `hermes plugins validate --require-sdk` pass on Hermes 1.1.0.
 
 | Card | Shows |
 | --- | --- |
@@ -31,6 +31,7 @@ It needs Hermes 1.1.0 or newer. There is no build step and there are no dependen
 - **Auto-compact** repeats Hermes' own arithmetic on your `compression` settings, including the rule that windows under 512k compact at 75% or later. Model-specific adjustments inside Hermes can move the real point.
 - **Output speed** leaves out the wait for the first token.
 - **Tool time** is wall-clock: tools running side by side count once.
+- **Background work** Hermes does under the same chat, such as reviews and side questions, is left out.
 - **Token totals** use Hermes' stored usage, so they cover chats from before the install. Timing starts with the plugin, and the card says how many steps it covers.
 
 ## Privacy
