@@ -24,7 +24,7 @@ Then turn on **Session Inspector** under **Capabilities → Plugins**. The pane 
 
 It needs Hermes 1.1.0 or newer. There is no build step and there are no dependencies.
 
-Tested on Hermes 1.1.0 in the Webapp. Reports from Hermes Desktop are welcome.
+Tested on Hermes 1.1.0 in the Webapp on Ubuntu. In Hermes Desktop on Windows 11, with a local Hermes 1.1.0, its counters matched Hermes' own records. Not yet tested on macOS, or with Desktop connected to a remote Hermes. Reports are welcome.
 
 To remove it: `hermes plugins remove session-inspector`, then delete `plugin-data/session-inspector` in your Hermes home.
 
