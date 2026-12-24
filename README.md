@@ -46,6 +46,10 @@ To remove it: `hermes plugins remove session-inspector`, then delete `plugin-dat
 - No network calls, telemetry, credentials or shell commands.
 - It only observes. The one thing it can change is the chat you press **Compact** on, after a confirmation.
 
+## Help
+
+Found a wrong number or a broken card? [Open an issue](https://github.com/RodrigoR78/hermes-session-inspector/issues) with your Hermes version, Desktop or Webapp, and what the pane shows. Please check screenshots for private details first.
+
 ## Similar plugins
 
 Several good plugins cover parts of this. If you want just one part, try them:
@@ -54,6 +58,8 @@ Several good plugins cover parts of this. If you want just one part, try them:
 [Perf HUD](https://github.com/g3org3yo/hermes-perf-hud),
 [hermes-context](https://github.com/Theblackcat98/hermes-context).
 The single-pane layout is inspired by the session panel in DeepSeek Harness. No code is shared with any of them.
+
+This plugin was written with [Claude Code](https://claude.com/claude-code) and tested by its maintainer on a real Hermes setup.
 
 ## Development
 
