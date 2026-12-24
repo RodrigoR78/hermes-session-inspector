@@ -2,7 +2,7 @@
 
 One docked pane with everything about the chat in front of you, for Hermes Desktop and the Webapp.
 
-> **Status: early (0.1.1).** Tests and `hermes plugins validate --require-sdk` pass on Hermes 1.1.0.
+![The Session Inspector pane in a dark and a light theme, with sample data](docs/pane.png)
 
 | Card | Shows |
 | --- | --- |
@@ -23,6 +23,10 @@ hermes gateway restart
 Then turn on **Session Inspector** under **Capabilities → Plugins**. The pane docks on the right; drag it where you like.
 
 It needs Hermes 1.1.0 or newer. There is no build step and there are no dependencies.
+
+Tested on Hermes 1.1.0 in the Webapp. Reports from Hermes Desktop are welcome.
+
+To remove it: `hermes plugins remove session-inspector`, then delete `plugin-data/session-inspector` in your Hermes home.
 
 ## How the numbers are made
 
