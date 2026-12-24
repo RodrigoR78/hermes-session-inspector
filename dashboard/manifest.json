@@ -1,0 +1,7 @@
+{
+  "name": "session-inspector",
+  "label": "Session Inspector",
+  "description": "Backend for the Session Inspector pane.",
+  "version": "0.1.0",
+  "api": "plugin_api.py"
+}
